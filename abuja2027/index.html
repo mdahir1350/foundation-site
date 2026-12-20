@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#041a10">
+<link rel="icon" href="data:,">
+<title>Abuja 2027</title>
+<style>
+@font-face{font-family:LG;src:url(fonts/lg.woff2) format('woff2')}
+@font-face{font-family:BC;font-weight:500;src:url(fonts/bc5.woff2) format('woff2')}
+@font-face{font-family:BC;font-weight:700;src:url(fonts/bc7.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#03110a;color:#f2ead8;font-family:BC,system-ui,sans-serif;overflow:hidden}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+/* login */
+#login{background:#03110a url(img/bg.jpg) center top/cover no-repeat}
+#login .top{padding:calc(env(safe-area-inset-top) + 28px) 28px 0;font:700 13px BC;letter-spacing:.32em;color:#c9b27a;text-transform:uppercase;line-height:1.7}
+#login .mid{flex:1}
+#login .mark{padding:0 26px}
+#login .kick{font:700 15px BC;letter-spacing:.26em;text-transform:uppercase;color:#e9d9a8}
+#login .word{font-family:LG;font-size:clamp(120px,38vw,210px);line-height:.8;letter-spacing:.01em;color:#f6efdc;margin-top:10px}
+#login .yr{font-family:LG;font-size:clamp(44px,13vw,74px);line-height:1;color:transparent;-webkit-text-stroke:1.6px #d8b35a;letter-spacing:.06em;margin-top:6px}
+form{padding:30px 26px calc(env(safe-area-inset-bottom) + 34px);display:flex;flex-direction:column;gap:16px}
+.pw{font:500 22px BC;letter-spacing:.06em;padding:16px 18px;border-radius:10px;border:1px solid #ffffff38;background:#00000059;color:#fff;width:100%;outline:none}
+.pw:focus{border-color:#d8b35a}
+.chk{display:flex;align-items:center;gap:12px;font:500 18px BC;color:#d9d2bf}
+.chk input{width:22px;height:22px;accent-color:#d8b35a}
+.btn{font:700 19px BC;letter-spacing:.16em;text-transform:uppercase;padding:17px;border:0;border-radius:10px;background:#d8b35a;color:#16110a;width:100%;cursor:pointer}
+.btn:disabled{opacity:.5}
+.ghost{background:transparent;border:1px solid #d8b35a;color:#d8b35a}
+#msg{min-height:22px;font:700 17px BC;color:#ffb4a2;letter-spacing:.02em}
+#msg.ok{color:#bfe3c4}
+/* home */
+#home{background:#041a10;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 34px) 26px calc(env(safe-area-inset-bottom) + 26px)}
+#home>*{flex-shrink:0}
+#home .hi{font:700 14px BC;letter-spacing:.28em;color:#c9b27a;text-transform:uppercase}
+#home h1{font-family:LG;font-weight:400;font-size:clamp(56px,17vw,96px);line-height:.88;color:#f6efdc;margin-top:12px;word-break:break-word}
+#home .tiles{flex:1 0 auto;display:flex;padding:22px 0;flex-direction:column;justify-content:center;gap:16px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px 22px;border-radius:12px;border:1px solid #ffffff24;background:#ffffff08;color:#f6efdc;font-family:LG;font-size:44px;letter-spacing:.02em;cursor:pointer;text-align:left;width:100%}
+.tile.kt{font-size:30px;padding:16px 20px;gap:4px}
+#allk{display:none;align-self:flex-start;margin-bottom:6px}
+.tile small{font:500 16px BC;letter-spacing:.06em;color:#bdb39a}
+#lockall{font:500 16px BC;color:#bdb39a;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px;align-self:center;cursor:pointer}
+/* studio */
+#studio{background:#000}
+#studio iframe{flex:1;border:0;width:100%;height:100%;background:#0b0f0d}
+/* image page */
+#pic{background:#020a06;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);gap:14px}
+#pic .bar{display:flex;align-items:center;gap:12px}
+#pic .bar b{font-family:LG;font-weight:400;font-size:34px;color:#f6efdc;flex:1}
+#pic .wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#pic img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 50px #000c}
+#pic .row{display:flex;gap:12px}
+#pic .row .btn{flex:1}
+#picmsg{min-height:22px;font:700 16px BC;text-align:center;color:#bfe3c4}
+.small{font:700 15px BC;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-radius:8px;border:1px solid #d8b35a;background:transparent;color:#d8b35a;cursor:pointer}
+#wait{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#03110ae6;font:700 18px BC;letter-spacing:.2em;text-transform:uppercase;color:#d8b35a;z-index:9}
+#wait.on{display:flex}
+</style>
+</head>
+<body>
+<section id="login" class="scr">
+  <div class="top">Gidauniyar Sheikh Dahiru Usman Bauchi</div>
+  <div class="mid"></div>
+  <div class="mark">
+    <div class="kick">Maulidin Shehu Ibrahim Inyass</div>
+    <div class="word">ABUJA</div>
+    <div class="yr">2027</div>
+  </div>
+  <form id="f" autocomplete="off">
+    <input id="pw" class="pw" type="password" placeholder="Your password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your password">
+    <label class="chk"><input id="rem" type="checkbox" checked> Remember me on this phone</label>
+    <div id="msg" role="status"></div>
+    <button id="go" class="btn" type="submit">Open my studio</button>
+  </form>
+</section>
+
+<section id="home" class="scr">
+  <button class="small" id="allk" type="button">All kits</button>
+  <div class="hi">Abuja 2027</div>
+  <h1 id="who"></h1>
+  <div class="tiles" id="tiles"></div>
+  <button id="lockall" type="button">Log out of this phone</button>
+</section>
+
+<section id="studio" class="scr"></section>
+
+<section id="pic" class="scr">
+  <div class="bar"><button class="small" id="picback" type="button">Home</button><b id="pictitle"></b></div>
+  <div class="wrap"><img id="picimg" alt=""></div>
+  <div id="picmsg" role="status"></div>
+  <div class="row"><button class="btn" id="picsave" type="button">Save to gallery</button><button class="btn ghost" id="picshare" type="button">Share</button></div>
+</section>
+
+<div id="wait">Opening…</div>
+
+<script src="capacitor.js"></script>
+<script>
+'use strict';
+(function(){
+const APP_SALT='bc03e6d041bd1a7f60348cffe359a6cf';            // public, fixed across builds
+const LOOKUP_ITER=210000;
+const REM_KEY='a27.remember.v1';
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder();
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const b64=u=>{let s='';const c=0x8000;for(let i=0;i<u.length;i+=c)s+=String.fromCharCode.apply(null,u.subarray(i,i+c));return btoa(s)};
+const unb64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+const norm=p=>(p||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');   // letters and digits only: dashes, spaces, capitals don't matter
+
+const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const Native=isNative&&window.Capacitor.registerPlugin?window.Capacitor.registerPlugin('A27Save'):null;
+
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function wait(on,t){$('wait').textContent=t||'Opening…';$('wait').classList.toggle('on',!!on)}
+
+async function pbkdf2(pw,salt,iter){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},k,256))}
+async function lookupId(pw){const bits=await pbkdf2(pw,unhex(APP_SALT),LOOKUP_ITER);return hex(await crypto.subtle.digest('SHA-256',bits)).slice(0,24)}
+async function fetchBundle(id){if(!/^[0-9a-f]{24}$/.test(id))return null;let r;try{r=await fetch('kits/'+id+'.bin',{cache:'no-store'})}catch(_){return null}
+  if(!r.ok)return null;const buf=new Uint8Array(await r.arrayBuffer());if(buf.length<40)return null;
+  const magic=String.fromCharCode(buf[0],buf[1],buf[2],buf[3]);if(magic!=='A27K'||buf[4]!==1)return null;
+  const iter=new DataView(buf.buffer,buf.byteOffset+5,4).getUint32(0,false);
+  return {iter,salt:buf.slice(9,25),iv:buf.slice(25,37),ct:buf.slice(37)}}
+async function openBundle(b,rawKey){const key=await crypto.subtle.importKey('raw',rawKey,{name:'AES-GCM'},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.iv},key,b.ct);   // throws on a wrong key or tampering
+  const ds=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(ds).text())}
+
+let K=null;   // the open kit
+let M=null,inKit=false;   // master login: the list of every kit, and whether one of them is open
+function remember(id,raw){try{localStorage.setItem(REM_KEY,JSON.stringify({id,k:b64(raw)}))}catch(_){}}
+function forget(){try{localStorage.removeItem(REM_KEY)}catch(_){}}
+
+async function unlockWith(pw){const p=norm(pw);if(p.length<4)throw new Error('Please type your password.');
+  const id=await lookupId(p);const b=await fetchBundle(id);if(!b)throw new Error('That password is not right. Please check it and try again.');
+  const raw=await pbkdf2(p,b.salt,b.iter);let kit;try{kit=await openBundle(b,raw)}catch(_){throw new Error('That password is not right. Please check it and try again.')}
+  return {id,raw,kit}}
+
+// pages are opened on top of the home screen; the phone's Back button (and the studio's Home button) close them
+let inPage=false;
+function closePage(){const st=$('studio');while(st.firstChild)st.removeChild(st.firstChild);if(picUrl){URL.revokeObjectURL(picUrl);picUrl=null}$('picimg').removeAttribute('src');show(K||M?'home':'login')}
+window.addEventListener('popstate',()=>{if(inPage){inPage=false;closePage()}else if(inKit){inKit=false;K=null;buildMaster();show('home')}});
+function goHome(){if(inPage){history.back();return}closePage()}
+function buildHome(){$('allk').style.display=M?'block':'none';$('who').textContent=K.name||'Your studio';const t=$('tiles');t.textContent='';
+  (K.pages||[]).forEach((p,i)=>{const b=document.createElement('button');b.className='tile';b.type='button';
+    b.innerHTML='<span></span><small></small>';b.firstChild.textContent=p.name;b.lastChild.textContent=p.note||'';b.onclick=()=>openPage(i);t.appendChild(b)})}
+function openPage(i){const p=K.pages[i];if(!p)return;history.pushState({a27:i},'');inPage=true;
+  if(p.type==='html'){wait(true);const fr=document.createElement('iframe');fr.title=p.name;fr.setAttribute('allow','clipboard-write; web-share');fr.srcdoc=p.html;   // srcdoc is set before insertion so no extra history entry is made
+    fr.onload=()=>wait(false);$('studio').appendChild(fr);show('studio');setTimeout(()=>wait(false),8000)}
+  else if(p.type==='image'){const blob=new Blob([unb64(p.data)],{type:p.mime||'image/jpeg'});picBlob=blob;picName=p.filename||'Abuja2027.jpg';
+    if(picUrl)URL.revokeObjectURL(picUrl);picUrl=URL.createObjectURL(blob);$('picimg').src=picUrl;$('pictitle').textContent=p.name;$('picmsg').textContent='';show('pic')}}
+let picBlob=null,picName='',picUrl=null;
+function buildMaster(){$('allk').style.display='none';$('who').textContent=M.name||'All kits';const t=$('tiles');t.textContent='';
+  (M.kits||[]).forEach((e,i)=>{const b=document.createElement('button');b.className='tile kt';b.type='button';
+    b.innerHTML='<span></span><small></small>';b.firstChild.textContent=e.name;b.lastChild.textContent=e.note||'';b.onclick=()=>openKit(i);t.appendChild(b)})}
+async function openKit(i){const e=M&&M.kits[i];if(!e)return;wait(true);
+  try{const b=await fetchBundle(e.id);if(!b)throw 0;K=await openBundle(b,unb64(e.k));history.pushState({a27k:i},'');inKit=true;buildHome();show('home')}
+  catch(_){K=null;$('who').textContent='That kit could not be opened. Please try again.'}finally{wait(false)}}
+$('allk').onclick=()=>{if(inKit)history.back()};
+function setOpened(kit){if(kit.master){M=kit;K=null;buildMaster()}else{M=null;K=kit;buildHome()}show('home')}
+
+async function enter(r,rem){if(rem)remember(r.id,r.raw);else forget();setOpened(r.kit)}
+
+$('f').onsubmit=async e=>{e.preventDefault();const pw=$('pw').value;$('msg').className='';$('msg').textContent='';$('go').disabled=true;wait(true,'Checking…');
+  try{const r=await unlockWith(pw);$('pw').value='';await enter(r,$('rem').checked)}catch(err){$('msg').textContent=err.message||'Something went wrong. Please try again.'}
+  finally{wait(false);$('go').disabled=false}};
+function lockAll(){forget();const n=(inPage?1:0)+(inKit?1:0);inPage=false;inKit=false;K=null;M=null;if(n)history.go(-n);closePage()}
+$('lockall').onclick=lockAll;
+$('picback').onclick=()=>goHome();
+
+// ---- saving: the studio calls these; every save is confirmed by the phone before it is reported ----
+async function blobToB64(blob){return b64(new Uint8Array(await blob.arrayBuffer()))}
+const ERR={denied:'The phone refused permission to save. Allow storage for Abuja 2027 in Settings and try again.'};
+async function save(blob,name){if(!blob||!blob.size)throw new Error('Nothing to save.');
+  if(Native){let r;try{r=await Native.save({data:await blobToB64(blob),filename:name,mime:blob.type||'application/octet-stream'})}
+    catch(e){throw new Error(ERR[e&&e.code]||(e&&e.message)||'Could not save to the gallery.')}
+    if(!r||!r.ok||r.bytes!==blob.size)throw new Error('The saved file could not be confirmed. Please try again.');return r}
+  // web version (iPhone/Safari): the share sheet offers "Save Image" / "Save Video"
+  const f=new File([blob],name,{type:blob.type}),nav=shareNav();
+  if(nav.canShare&&nav.canShare({files:[f]})){try{await nav.share({files:[f]});return {ok:true}}catch(e){if(e&&e.name==='AbortError')throw new Error('Saving was cancelled.')}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return {ok:true}}
+async function share(blob,name){if(!blob||!blob.size)throw new Error('Nothing to share.');
+  if(Native){try{await Native.share({data:await blobToB64(blob),filename:name,mime:blob.type||'application/octet-stream'})}catch(e){throw new Error((e&&e.message)||'Could not open sharing.')}return}
+  const f=new File([blob],name,{type:blob.type}),nav=shareNav();if(nav.canShare&&nav.canShare({files:[f]})){try{await nav.share({files:[f]})}catch(_){}}else throw new Error('Sharing is not available here. Use Save to gallery.')}
+// Safari opens the share sheet only for the window that was tapped: when the studio is open, that is the studio's own window
+function shareNav(){try{const fr=document.querySelector('#studio iframe');if(inPage&&fr&&fr.contentWindow&&fr.contentWindow.navigator&&fr.contentWindow.navigator.share)return fr.contentWindow.navigator}catch(_){}return navigator}
+window.A27HOST=Object.freeze({save,share,home:goHome,lock:lockAll,native:isNative});
+
+$('picsave').onclick=async()=>{$('picmsg').style.color='#bfe3c4';$('picmsg').textContent='Saving…';try{await save(picBlob,picName);$('picmsg').textContent='✓ Saved to your gallery'}catch(e){$('picmsg').style.color='#ffb4a2';$('picmsg').textContent=e.message}};
+$('picshare').onclick=async()=>{try{await share(picBlob,picName)}catch(e){$('picmsg').style.color='#ffb4a2';$('picmsg').textContent=e.message}};
+
+
+// a phone whose browser is too old to unlock the kits gets a clear message, not "wrong password"
+if(!(window.crypto&&crypto.subtle&&window.DecompressionStream&&window.TextDecoder)){$('msg').textContent='This phone needs an update to open the studio. Please update the iPhone (iOS 16.4 or newer), then open this page again in Safari.';$('go').disabled=true}
+// ---- start: open a remembered kit, otherwise the login ----
+(async()=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(REM_KEY)||'null')}catch(_){}
+  if(saved&&saved.id&&saved.k){wait(true);try{const b=await fetchBundle(saved.id);if(!b)throw 0;const raw=unb64(saved.k);const kit=await openBundle(b,raw);setOpened(kit);wait(false);return}catch(_){forget();wait(false)}}
+  show('login')})();
+})();
+</script>
+</body>
+</html>

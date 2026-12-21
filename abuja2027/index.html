@@ -119,6 +119,7 @@ const unb64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin
 const norm=p=>(p||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');   // letters and digits only: dashes, spaces, capitals don't matter
 
 const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const Native=isNative&&window.Capacitor.registerPlugin?window.Capacitor.registerPlugin('A27Save'):null;
 
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -193,14 +194,25 @@ async function save(blob,name){if(!blob||!blob.size)throw new Error('Nothing to 
     if(!r||!r.ok||r.bytes!==blob.size)throw new Error('The saved file could not be confirmed. Please try again.');return r}
   // web version (iPhone/Safari): the share sheet offers "Save Image" / "Save Video"
   const f=new File([blob],name,{type:blob.type}),nav=shareNav();
-  if(nav.canShare&&nav.canShare({files:[f]})){try{await nav.share({files:[f]});return {ok:true}}catch(e){if(e&&e.name==='AbortError')throw new Error('Saving was cancelled.')}}
+  if(isIOS&&nav.canShare&&nav.canShare({files:[f]})){try{await nav.share({files:[f]});return {ok:true}}catch(e){if(e&&e.name==='AbortError')throw new Error('Saving was cancelled.')}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return {ok:true}}
 async function share(blob,name){if(!blob||!blob.size)throw new Error('Nothing to share.');
   if(Native){try{await Native.share({data:await blobToB64(blob),filename:name,mime:blob.type||'application/octet-stream'})}catch(e){throw new Error((e&&e.message)||'Could not open sharing.')}return}
   const f=new File([blob],name,{type:blob.type}),nav=shareNav();if(nav.canShare&&nav.canShare({files:[f]})){try{await nav.share({files:[f]})}catch(_){}}else throw new Error('Sharing is not available here. Use Save to gallery.')}
 // Safari opens the share sheet only for the window that was tapped: when the studio is open, that is the studio's own window
 function shareNav(){try{const fr=document.querySelector('#studio iframe');if(inPage&&fr&&fr.contentWindow&&fr.contentWindow.navigator&&fr.contentWindow.navigator.share)return fr.contentWindow.navigator}catch(_){}return navigator}
-window.A27HOST=Object.freeze({save,share,home:goHome,lock:lockAll,native:isNative});
+// many pictures at once: the app saves each to the gallery; an iPhone gets one share sheet with all of them; other browsers download them one after another
+async function saveMany(list){if(!list||!list.length)throw new Error('Nothing to save.');
+  if(Native){for(const x of list)await save(x.blob,x.name);return {ok:true,count:list.length}}
+  const fs=list.map(x=>new File([x.blob],x.name,{type:x.blob.type})),nav=shareNav();
+  if(isIOS&&nav.canShare&&nav.canShare({files:fs})){try{await nav.share({files:fs});return {ok:true,count:list.length}}catch(e){if(e&&e.name==='AbortError')throw new Error('Saving was cancelled.')}}
+  for(const x of list){const a=document.createElement('a');a.href=URL.createObjectURL(x.blob);a.download=x.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},8000);await new Promise(r=>setTimeout(r,450))}
+  return {ok:true,count:list.length}}
+async function shareMany(list){if(!list||!list.length)throw new Error('Nothing to share.');
+  if(Native){return share(list[0].blob,list[0].name)}   // the Android app shares one at a time for now
+  const fs=list.map(x=>new File([x.blob],x.name,{type:x.blob.type})),nav=shareNav();
+  if(nav.canShare&&nav.canShare({files:fs})){try{await nav.share({files:fs})}catch(_){}}else throw new Error('Sharing many pictures is not available here. Use Save all.')}
+window.A27HOST=Object.freeze({save,share,saveMany,shareMany,home:goHome,lock:lockAll,native:isNative});
 
 $('picsave').onclick=async()=>{$('picmsg').style.color='#bfe3c4';$('picmsg').textContent='Saving…';try{await save(picBlob,picName);$('picmsg').textContent='✓ Saved to your gallery'}catch(e){$('picmsg').style.color='#ffb4a2';$('picmsg').textContent=e.message}};
 $('picshare').onclick=async()=>{try{await share(picBlob,picName)}catch(e){$('picmsg').style.color='#ffb4a2';$('picmsg').textContent=e.message}};

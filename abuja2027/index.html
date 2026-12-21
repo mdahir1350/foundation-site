@@ -209,7 +209,7 @@ async function saveMany(list){if(!list||!list.length)throw new Error('Nothing to
   for(const x of list){const a=document.createElement('a');a.href=URL.createObjectURL(x.blob);a.download=x.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},8000);await new Promise(r=>setTimeout(r,450))}
   return {ok:true,count:list.length}}
 async function shareMany(list){if(!list||!list.length)throw new Error('Nothing to share.');
-  if(Native){return share(list[0].blob,list[0].name)}   // the Android app shares one at a time for now
+  if(Native){if(list.length===1)return share(list[0].blob,list[0].name);throw new Error('In the app, press Save all, then share them from your gallery.')}
   const fs=list.map(x=>new File([x.blob],x.name,{type:x.blob.type})),nav=shareNav();
   if(nav.canShare&&nav.canShare({files:fs})){try{await nav.share({files:fs})}catch(_){}}else throw new Error('Sharing many pictures is not available here. Use Save all.')}
 window.A27HOST=Object.freeze({save,share,saveMany,shareMany,home:goHome,lock:lockAll,native:isNative});
